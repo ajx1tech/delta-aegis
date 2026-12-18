@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: delta-aegis
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DELTA_LIVE_BASE_URL
+        value: https://api.india.delta.exchange
+      - key: DELTA_TESTNET_BASE_URL
+        value: https://cdn-ind.testnet.deltaex.org
+      - key: DELTA_FALLBACK_BASE_URL
+        value: https://api.delta.exchange
+      - key: DELTA_API_KEY
+        sync: false
+      - key: DELTA_API_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
